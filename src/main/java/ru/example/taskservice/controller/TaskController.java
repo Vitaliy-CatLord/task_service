@@ -30,8 +30,9 @@ public class TaskController {
         return taskService.getById(id);
     }
 
+    // GET /api/tasks?page=0&size=20&sort=id,asc
     @GetMapping
-    public PageResponse<TaskResponse> getPage(@PageableDefault(size = 15) Pageable pageable) {
+    public PageResponse<TaskResponse> getPage(@PageableDefault(size = 20) Pageable pageable) {
         return taskService.getList(pageable);
     }
 

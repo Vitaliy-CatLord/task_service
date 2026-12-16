@@ -20,21 +20,21 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "name", nullable = false, length = 250)
+    @Column(name = "name", nullable = false, length = 255)
     String name;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "agent_id")
     User agent;
 
-    @Column(name = "description", nullable = false, length = 7000)
+    @Column(name = "description", length = 7000)
     String description;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 32)
     TaskStatus status;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
@@ -49,4 +49,17 @@ public class Task {
     public void assignTo(User user) {
         this.agent = user;
     }
+
+    @PrePersist
+    void prePersist() {
+        Instant now = Instant.now();
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    void preUpdate() {
+        updatedAt = Instant.now();
+    }
+
 }

@@ -1,6 +1,7 @@
 package ru.example.taskservice.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -11,6 +12,7 @@ import ru.example.taskservice.dto.PageResponse;
 import ru.example.taskservice.dto.TaskCreateRequest;
 import ru.example.taskservice.dto.TaskResponse;
 import ru.example.taskservice.errorHandler.NotFoundException;
+import ru.example.taskservice.kafkaEvent.TaskEvent;
 import ru.example.taskservice.model.Task;
 import ru.example.taskservice.model.TaskStatus;
 import ru.example.taskservice.model.User;
@@ -24,12 +26,12 @@ import ru.example.taskservice.repository.UserRepository;
 public class TaskService {
     private final TaskRepository taskRepository;
     private final UserRepository userRepository;
-    //добавить кафку
+    private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
     public TaskResponse create(TaskCreateRequest request) {
         Task task = taskRepository.save(new Task(request.getName(), request.getDescription()));
-        //добавить кафку
+        eventPublisher.publishEvent(TaskEvent.created(task.getId()));
         return TaskResponse.fromTask(task);
 
     }
@@ -53,7 +55,7 @@ public class TaskService {
         User user = userRepository.findById(agentId)
                 .orElseThrow(() -> new NotFoundException("User " + agentId + " not found"));
         task.assignTo(user);
-        // dobavit kafka
+        eventPublisher.publishEvent(TaskEvent.assigned(task.getId(), user.getId()));
         return TaskResponse.fromTask(task);
     }
 

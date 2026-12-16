@@ -15,10 +15,10 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "name", nullable = false, length = 250)
+    @Column(name = "name", nullable = false, length = 255)
     String name;
 
-    @Column(name = "email", nullable = false, unique = true, length = 254)
+    @Column(name = "email", nullable = false, unique = true, length = 255)
     String email;
 
     public User(String name, String email) {
