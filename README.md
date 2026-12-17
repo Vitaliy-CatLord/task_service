@@ -22,7 +22,7 @@ REST-сервис управления задачами: Java 21, Spring Boot 3.
 | GET | `/api/tasks?page=0&size=20&sort=id,asc` | список задач с пагинацией |
 | GET | `/api/tasks/{id}` | задача по id |
 | POST | `/api/tasks` | создание задачи |
-| POST | `/api/tasks/{id}/assign` | назначение исполнителя |
+| POST | `/api/tasks/{taskId}/assing/{agentId}` | назначение исполнителя |
 | PATCH | `/api/tasks/{id}/status` | смена статуса |
 | POST | `/api/users` | создание пользователя |
 | GET | `/api/users` | список пользователей |
